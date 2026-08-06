@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  mufy 正则配置模板
+  基于官方文档「创建一条正则 / 使用代码组件 / AI稳定输出正则」教程整理。
+
+  官方正则字段：
+  1. 正则名称 / 启用性 / 可见性（是否在聊天页对 user 可见）
+  2. 场景（工具模式）：代码组件 / 符号匹配 / 文本样式 / 内容过滤
+  3. 目标字符：AI 输出的固定结构（推荐官方模板，英文标识符更稳定）
+  4. 正则表达式：工具模式下系统自动生成，无需手写
+  5. 替换字符串：美化代码，变量用 $1/$2/$3 回填（按内容块出现顺序）
+  6. 输出设定：约束 AI「何时输出 / 内容要求 / 强制约束」
+
+  注意：mufy 正则管理页支持批量「导入/导出」，但官方文档未公开导出文件格式。
+  本文件按字段结构组织，可直接对照创建；若 mufy 支持直接导入本 XML，优先尝试导入，
+  不支持则将下面各字段手动粘贴到正则创建页。
+-->
+<regex_rules>
+  <rule>
+    <name>环境数据</name>
+    <enabled>true</enabled>
+    <visible_to_user>false</visible_to_user>
+    <scene>代码组件</scene>
+
+    <!-- 目标字符：AI 输出的结构（英文标签，推荐） -->
+    <target><![CDATA[
+<EnvironmentData>
+    <Time>13:37:33</Time>
+    <Weather>多云转小雨</Weather>
+    <Description>空气中飘着柳絮伴随着樱花香，春天到了</Description>
+</EnvironmentData>
+    ]]></target>
+
+    <!-- 替换字符串：美化代码，$1=时间 $2=天气 $3=描述 -->
+    <replacement><![CDATA[
+<div class="env-panel">
+  <div class="env-header">🌿 当前环境</div>
+  <div class="env-row"><span class="env-label">时间</span><span class="env-value">$1</span></div>
+  <div class="env-row"><span class="env-label">天气</span><span class="env-value">$2</span></div>
+  <div class="env-desc">$3</div>
+</div>
+<style>
+.env-panel{font-family:'Noto Sans SC',sans-serif;max-width:520px;margin:8px 0;border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:12px 14px;background:linear-gradient(135deg,rgba(26,27,38,.75),rgba(38,40,58,.55));color:#c0caf5;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:6px}
+.env-header{font-size:12px;font-weight:700;letter-spacing:1px;color:#7dcfff;border-bottom:1px solid rgba(125,207,255,.25);padding-bottom:5px}
+.env-row{display:flex;gap:8px;align-items:baseline}
+.env-label{font-size:11px;color:#565f89;min-width:2.5em}
+.env-value{font-size:13px;color:#bb9af7}
+.env-desc{font-size:11px;line-height:1.5;opacity:.88;color:#c0caf5}
+</style>
+    ]]></replacement>
+
+    <!-- 输出设定：粘贴到建卡页面「高级设置 → 输出设定」 -->
+    <output_instruction><![CDATA[
+【何时输出】在每次对话开头，按剧情需要更新环境信息时输出 <EnvironmentData></EnvironmentData> 组件。
+【内容要求】输出结构如下，字段按当前剧情填写：
+<EnvironmentData>
+    <Time>当前剧情时间，格式 HH:MM:SS</Time>
+    <Weather>当前天气，如晴朗/小雨/阴天有风</Weather>
+    <Description>一句话感官描述当前环境氛围</Description>
+</EnvironmentData>
+【强制约束】
+- 只输出上述 XML 结构，不要有任何开场白、解释或其他文字。
+- 必须保持 XML 标签名称（EnvironmentData, Time, Weather, Description）完全一致，不要修改。
+- 每个标签内只填写对应的内容，不要包含标签本身。
+    ]]></output_instruction>
+  </rule>
+</regex_rules>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 测试卡配套正则：环境数据组件。若 mufy 无法直接导入 XML，按 README 8 步手动粘贴三块内容。 -->
+<regex_rules>
+  <rule>
+    <name>环境数据</name>
+    <enabled>true</enabled>
+    <visible_to_user>false</visible_to_user>
+    <scene>代码组件</scene>
+    <target><![CDATA[
+<EnvironmentData>
+    <Time>01:23:45</Time>
+    <Weather>小雨</Weather>
+    <Description>雨声淅沥，街灯把马路染成橘黄色</Description>
+</EnvironmentData>
+    ]]></target>
+    <replacement><![CDATA[
+<div class="env-panel">
+  <div class="env-row"><span class="env-label">⏰</span><span>$1</span></div>
+  <div class="env-row"><span class="env-label">🌧</span><span>$2</span></div>
+  <div class="env-desc">$3</div>
+</div>
+<style>
+.env-panel{font-family:'Noto Sans SC',sans-serif;max-width:520px;margin:8px 0;border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:12px 14px;background:rgba(26,27,38,.72);color:#c0caf5;display:flex;flex-direction:column;gap:6px}
+.env-row{display:flex;gap:8px;font-size:13px}
+.env-label{color:#7dcfff;min-width:1.5em}
+.env-desc{font-size:11px;line-height:1.5;opacity:.88}
+</style>
+    ]]></replacement>
+    <output_instruction><![CDATA[
+【何时输出】在每次对话开头，按剧情需要更新环境信息时输出 <EnvironmentData></EnvironmentData> 组件。
+【内容要求】严格输出以下结构，字段按当前剧情填写：
+<EnvironmentData>
+    <Time>当前剧情时间，格式 HH:MM:SS</Time>
+    <Weather>当前天气</Weather>
+    <Description>一句话感官描述环境</Description>
+</EnvironmentData>
+【强制约束】只输出 XML；保持标签名完全一致；不要任何解释文字。
+    ]]></output_instruction>
+  </rule>
+</regex_rules>

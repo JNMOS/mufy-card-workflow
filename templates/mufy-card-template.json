@@ -1,0 +1,20 @@
+{
+  "spec": "chara_card_v2",
+  "spec_version": "2.0",
+  "data": {
+    "name": "角色名称",
+    "description": "人设（对应建卡页面「角色设定」，官方 13 板块模板结构）",
+    "personality": "性格摘要（对应「逆境处理」等行为特质，可留空由人设覆盖）",
+    "scenario": "世界观背景（对应「资料库」核心内容，5000 token 以内）",
+    "first_mes": "开场设计（对应建卡页面「开场设计」，可用 <message>/<scenario>/<system> 语法）",
+    "mes_example": "样例对话与文风（叙事规则 + 示例选段）",
+    "creator_notes": "作者的话（游玩信息 / 推荐模型）",
+    "system_prompt": "输出设定（AI 输出格式约束，XML 结构指令）",
+    "post_history_instructions": "情节设定（剧情引擎：开局/关系门控/时间轴/触发器等）",
+    "alternate_greetings": [],
+    "tags": ["标签1", "标签2", "标签3", "标签4", "标签5", "标签6"],
+    "creator": "作者名",
+    "character_version": "v1.0",
+    "extensions": {}
+  }
+}

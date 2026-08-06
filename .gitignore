@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Local debugging artifacts
+*.log
+debug/
+*.snap
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local environment / secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Generated outputs
+items_out/
+out/
+exports/
+
+# Editor
+.vscode/
+.idea/

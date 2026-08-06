@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate scripts and templates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax-check JavaScript scripts
+        run: |
+          for f in scripts/*.js; do
+            node --check "$f"
+          done
+
+      - name: Syntax-check Python scripts
+        run: |
+          python -m py_compile scripts/mufy_item_images.py
+
+      - name: Validate JSON files
+        run: |
+          for f in $(find . -name "*.json" -not -path "./.git/*"); do
+            python -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$f"
+          done
+
+      - name: Validate YAML workflow files
+        run: |
+          python -c "import yaml,sys; [yaml.safe_load(open(f, encoding='utf-8')) for f in __import__('glob').glob('.github/workflows/*.yml')]"
